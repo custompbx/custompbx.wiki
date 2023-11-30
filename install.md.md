@@ -1,19 +1,39 @@
 # Installation Guide
-0. Get [Compiled CustomPbx binary](https://github.com/custompbx/custompbx/releases)
-1. Get FreeSWITCH
-2. Get Postgres
 
-3. Create Postgres User And Database  
-    ```bash
-    sudo -u postgres createuser <username>
-    sudo -u postgres createdb <dbname>
-    sudo -u postgres psql -c "ALTER USER <username> WITH ENCRYPTED PASSWORD '<password>'"
-    sudo -u postgres psql -c "ALTER ROLE <username> WITH LOGIN"
-    sudo -u postgres psql -c "GRANT ALL ON SCHEMA public TO <username>"
-    sudo -u postgres psql -c "GRANT all PRIVILEGES ON DATABASE <database> TO <username>"
-    ```
+## 1. Obtain and Install Dependencies
 
-4. Put [cpbx](https://github.com/custompbx/custompbx/releases) binary file to server with `config.json` or just run and stop cpbx to create it.
+### 1.1. CustomPBX Binary
+- Download the [Compiled CustomPbx binary](https://github.com/custompbx/custompbx/releases) or build it.
+
+### 1.2. FreeSWITCH
+- Install FreeSWITCH on your server.
+
+### 1.3. Postgres
+- Install Postgres on your server.
+
+## 2. Set Up Postgres User and Database
+
+Run the following commands to create a Postgres user and database:
+
+```bash
+sudo -u postgres createuser <username>
+sudo -u postgres createdb <dbname>
+sudo -u postgres psql -c "ALTER USER <username> WITH ENCRYPTED PASSWORD '<password>'"
+sudo -u postgres psql -c "ALTER ROLE <username> WITH LOGIN"
+sudo -u postgres psql -c "GRANT ALL ON SCHEMA public TO <username>"
+sudo -u postgres psql -c "GRANT all PRIVILEGES ON DATABASE <database> TO <username>"
+```
+
+## 3. Configure CustomPBX
+
+### 3.1. Add CustomPBX Binary and Configuration
+- Copy the [cpbx](https://github.com/custompbx/custompbx/releases) binary to your server.
+- Create a `config.json` file or run and stop cpbx to auto-generate it.
+- Adjust the parameters in `config.json` according to your setup.
+- Ensure that the configurations in `config.json` accurately reflect your FreeSWITCH and database setup.
+
+Sample `config.json`:
+
     ```json
     {
         "freeswitch": {
@@ -51,12 +71,16 @@
     }
     ```
 
-5. Change parameters accordingly your setup. To connect cpbx to FreeSWITCH and DB.  
-6. To connect FreeSWITCH to cbpx make sure `mod_xml_curl` is uncommented in `modules.conf` at FreeSWITCH configs directory. Put `<param name="gateway-url" value="https://<xml_curl_server.host>:<xml_curl_server.port>/<xml_curl_server.route>" bindings="configuration|directory|dialplan"/>` and load or reload xml_curl after it.  
-    When its done run cbpx again.
-    
-    Common on start output:  
-    ```bash
+## 4. Connect FreeSWITCH to CustomPBX
+
+- Uncomment `mod_xml_curl` in `modules.conf` in the FreeSWITCH configs directory for enabling the module.
+- Add the following line to the configuration: `<param name="gateway-url" value="https://<xml_curl_server.host>:<xml_curl_server.port>/<xml_curl_server.route>" bindings="configuration|directory|dialplan"/>`.
+- Load or reload `mod_xml_curl`.
+ 
+## 5. Start CustomPBX
+
+Run CustomPBX, and observe the common startup output.
+
     CustomPBX development version: 0.0.1
     Starting...
     DB
@@ -70,27 +94,40 @@
     Secure Web Server
     Secure XMLCurl Server
     STUN Server
-    ```
 
-7. Now open https://\<webserver HOST>:\<webserver PORT>/cweb
-    Default credentials is Login: admin, Password: admin.  
-    <img alt="login" src="https://github.com/custompbx/doc/raw/master/img/login.png" width="900">
+## 6. Access CustomPBX Interface
+
+- Open `https://<webserver HOST>:<webserver PORT>/cweb`.
+- Default credentials: Login: admin, Password: admin.
+<img alt="login" src="https://github.com/custompbx/doc/raw/master/img/login.png" width="900">
     
     You will see dashboard as first page more data will appear on it after you import or create direcoty and sofia configs.
-8. For change default password go to settings as shown at screen shot.  
-    <img alt="new password" src="https://github.com/custompbx/doc/raw/master/img/change_password.png" width="1000">
 
-    Now time to set up or import FreeSWITCH configs.  
+## 7. Change Default Password
+
+- Navigate to settings as shown in the screenshot.
+- Change the default password.
+<img alt="new password" src="https://github.com/custompbx/doc/raw/master/img/change_password.png" width="1000">
+
+## 8. Import or Create FreeSWITCH Configs
+
+    Not imported configs will return will be served with existing static XML config files.
+
     ⚠WARNING: on importing configs right from FreeSWITCH all global variables will be resolved into their values.
 
-9. For import Directory go to Directory>Domains andpres import - or Add new domain from scratch or xml.  
-    <img alt="directory import" src="https://github.com/custompbx/doc/raw/master/img/directory_import.png" width="1000">
-    
-    I case imort you will get imported all domains, users, groups and gateways at one time. In case you need to reimport just remove all domains to button import appear.  
-    Remember in case domain not exists in CustomPBX it will return Not Found and FreeSWITCH will look it in XML config files.
+### 8.1. Import Directory
 
-10. With Modules and Dialplan all doing in a similar way.  
-    <img alt="manage modules" src="https://github.com/custompbx/doc/raw/master/img/modules_1.png" width="1000">
+- Go to Directory > Domains and press import.
+- Or add new domains from scratch.
+
+<img alt="directory import" src="https://github.com/custompbx/doc/raw/master/img/directory_import.png" width="1000">
+
+### 8.2. Manage Modules and Dialplan
+
+- Import or create configs.
+- Manage modules and dialplan similarly using the provided screenshots.
+
+<img alt="manage modules" src="https://github.com/custompbx/doc/raw/master/img/modules_1.png" width="1000">
     
-    <img alt="manage dialplan" src="https://github.com/custompbx/doc/raw/master/img/dialplan_1.png" width="1000">  
+<img alt="manage dialplan" src="https://github.com/custompbx/doc/raw/master/img/dialplan_1.png" width="1000">  
     
