@@ -12,5 +12,6 @@ Postgres
 2. [Features](features.md)
 3. [API Documentation](https://zusrut.github.io/slate/)
 4. [Compiled CustomPbx binary file](https://github.com/custompbx/custompbx/releases)
+5. [Setup WebRTC Calls from UI](https://github.com/custompbx/custompbx/wiki/Setup-WebRTC-calls)
 
 ![scheme](https://github.com/custompbx/doc/raw/master/img/Diagram1.png)
